@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="sinarmart" default="jar" basedir=".">
+    <description>Java Swing POS with MariaDB JDBC, JSON offline queue and editable JFrame Forms.</description>
+    <import file="nbproject/build-impl.xml"/>
+    <!-- Mendukung Run File (Shift+F6) NetBeans pada proyek Ant ini. -->
+    <target name="run-single" depends="compile">
+        <!-- Jika NetBeans mengirim run.class, gunakan nilainya; jika tidak,
+             ubah javac.includes=Koneksi/CekKoneksi.java menjadi Koneksi.CekKoneksi. -->
+        <pathconvert property="run.class" pathsep="" targetos="unix">
+            <path>
+                <pathelement location="${src.dir}/${javac.includes}"/>
+            </path>
+            <mapper type="regexp"
+                    from=".*[/\\]([^/\\]+)[/\\]([^/\\]+)\.java$"
+                    to="\1.\2"/>
+        </pathconvert>
+        <fail unless="run.class" message="Kelas Run File tidak diketahui."/>
+        <echo message="Run File: ${run.class}"/>
+        <java classname="${run.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+                <fileset dir="lib" includes="*.jar"/>
+            </classpath>
+        </java>
+    </target>
+</project>

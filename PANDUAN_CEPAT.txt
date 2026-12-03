@@ -1,0 +1,17 @@
+SINAR MART PBTG - CARA JALAN CEPAT
+
+1. XAMPP -> Start MySQL.
+2. phpMyAdmin -> buat database sinar_mart.
+3. Import sql/01_sinar_mart_ASLI.sql, lalu sql/03_tabel_pesanan_TAMBAHAN.sql.
+4. Jika tidak tahu password akun uji, import sql/02_reset_password_UJI_OPSIONAL.sql.
+5. Download MariaDB Connector/J dari https://mariadb.org/connector-java/all-releases/
+   Rename .jar menjadi mariadb-java-client.jar, simpan di folder lib/.
+6. Buka database.properties: sesuaikan port, user, dan password database lokal.
+7. NetBeans 22 -> File -> Open Project -> sinarmart.
+8. Clean and Build, lalu F6. Akun uji: pemilik / admin_gudang / rina.
+   Password 123456 hanya berlaku setelah langkah 4.
+9. Uji kode: ant test (18 uji); uji koneksi: ant db-check (butuh JAR+MySQL).
+
+Semua tampilan utama JFrame Form (.java + .form) dalam satu package sinarmart.
+Navbar memakai JButton + CardLayout. Tidak ada PNG dalam ZIP.
+Lihat README.md untuk batasan dan pengujian offline-to-online.
